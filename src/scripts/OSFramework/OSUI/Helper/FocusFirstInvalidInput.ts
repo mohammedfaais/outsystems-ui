@@ -52,20 +52,47 @@ namespace OSFramework.OSUI.Helper {
 				}
 				element.focus();
 			} else {
-				// Set the scrollable element to add the ScrollEnd event
-				const activeScreenElement = Helper.Dom.ClassSelector(
+				// Set the scrollable element to add the ScrollEnd event: the same one ScrollToElement scrolls
+				// (the ElementParentClass container, else the iOS bounce element, else the active screen)
+				let scrollableElement = Helper.Dom.ClassSelector(
 					document.body,
 					GlobalEnum.CssClassElements.ActiveScreen
 				);
 
-				// Set the temporary function for event of ScrollEnd, to focus on element after the scroll occur
-				const focusOnScrollEnd = () => {
-					element.focus();
-					activeScreenElement.removeEventListener(GlobalEnum.HTMLEvent.ScrollEnd, focusOnScrollEnd);
-				};
+				if (elementParentClass !== Constants.EmptyString) {
+					scrollableElement =
+						(element.closest(Constants.Dot + elementParentClass) as HTMLElement) ?? scrollableElement;
+				} else {
+					scrollableElement =
+						Helper.Dom.ClassSelector(document, GlobalEnum.CSSSelectors.IosBounceScroll) ??
+						scrollableElement;
+				}
 
-				// Add event on scrollable element, to focus on target element
-				activeScreenElement.addEventListener(GlobalEnum.HTMLEvent.ScrollEnd, focusOnScrollEnd);
+				if (scrollableElement === undefined) {
+					// Nothing can scroll, so scrollend would never fire
+					element.focus();
+				} else {
+					const scrollTopBefore = scrollableElement.scrollTop;
+					let noScrollTimeout = 0;
+
+					// Set the temporary function for event of ScrollEnd, to focus on element after the scroll occur
+					const focusOnScrollEnd = () => {
+						clearTimeout(noScrollTimeout);
+						scrollableElement.removeEventListener(GlobalEnum.HTMLEvent.ScrollEnd, focusOnScrollEnd);
+						element.focus();
+					};
+
+					// Add event on scrollable element, to focus on target element
+					scrollableElement.addEventListener(GlobalEnum.HTMLEvent.ScrollEnd, focusOnScrollEnd);
+
+					// When nothing scrolls (the input is already in place or nothing can scroll), scrollend never
+					// fires: if the scrollable element has not moved shortly after ScrollToElement, focus right away
+					noScrollTimeout = Helper.ApplySetTimeOut(() => {
+						if (scrollableElement.scrollTop === scrollTopBefore) {
+							focusOnScrollEnd();
+						}
+					}, 300);
+				}
 			}
 		}
 
