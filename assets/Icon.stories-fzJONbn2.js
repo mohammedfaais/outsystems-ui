@@ -1,0 +1,17 @@
+import{b as i}from"./iframe-C-L5kejL.js";import"./preload-helper-Dp1pzeXC.js";const p={title:"Widgets/Icon",parameters:{docs:{description:{component:'Icon — the OutSystems platform **widget**, transcribed to static markup\r\n(see Widgets/Button for why the Widgets group is static; ADR-0009).\r\n\nCaptured from @outsystems/runtime-widgets-js@6.25.4 under React 17:\r\n  `i[data-icon][aria-hidden=true].fa.fa-<name>`\r\n\n─── Why the `iconLibrary` toolbar toggle does not change these ──────────────\r\nIt cannot, and it never could — this is a property of the widget, not of the\r\ntranscription. The toggle (`.storybook/preview.ts`) adds\r\n`.iconLibrary-phosphor` to `<html>`, which rewrites the `--osui-icon-*` custom\r\nproperties in `src/scss/01-foundations/_icon-library-odc.scss`. Those variables\r\nare read only by **OUI\'s own** pseudo-element icons — the dropdown caret, the\r\nsearch glyph, the checkbox check, flatpickr\'s month arrows and so on. The\r\ncompiled ODC bundle contains **no `.fa-*` selector at all**, so an `<i class="fa\r\nfa-star">` takes its glyph straight from the FontAwesome stylesheet and is\r\nuntouched by the toggle. The platform widget hardcodes that `fa fa-` prefix, so\r\nthe live widget behaved identically here before this story became static.\r\n\nODC\'s `OutSystems.OSUI.Utils.IconLibrary.ApplyIconLibraryClass` does not change\r\nthis either: it only stamps the same `iconLibrary-<name>` class on `<html>`.\r\n\nSo instead of pretending the toggle applies, the story shows both libraries\r\nexplicitly: the row the widget actually emits, and the Phosphor-class row an\r\napp on the Phosphor library renders. Flipping the toolbar is expected to leave\r\nboth rows unchanged — that is the correct result, and having both visible is\r\nwhat makes it verifiable rather than merely surprising.\r\n\nAlso worth knowing: `iconSize` produced **no DOM difference** at capture time —\r\nsizes 1, 2 and 3 all emitted the same `class="fa fa-<name>"`, no size class and\r\nno inline `font-size`. Adding `fa-2x`-style classes would be inventing markup\r\nthe widget does not emit, so the sizes are not represented. If a future package\r\nversion starts emitting a size class, re-capture and extend this story.'}}}},c=e=>`<i class="fa fa-${e}" aria-hidden="true" data-icon=""></i>`,d=e=>`<i class="ph ph-${e}" aria-hidden="true" data-icon=""></i>`,r=(e,o)=>`
+    <div style="display:flex;gap:20px;align-items:center;">
+        <code style="min-width:13ch;font:12px/1.4 monospace;opacity:.7;">${e}</code>
+        ${o}
+    </div>`,t={render:()=>i(`
+            <div style="display:flex;flex-direction:column;gap:16px;">
+                ${r("fa fa-*",["star","bell","check","cog"].map(c).join(`
+				`))}
+                ${r("ph ph-*",["star","bell","check","gear"].map(d).join(`
+				`))}
+            </div>`)},u=["Default"];var a,n,s;t.parameters={...t.parameters,docs:{...(a=t.parameters)==null?void 0:a.docs,source:{originalSource:`{
+  render: () => renderStatic(\`
+            <div style="display:flex;flex-direction:column;gap:16px;">
+                \${row('fa fa-*', ['star', 'bell', 'check', 'cog'].map(faIcon).join('\\n\\t\\t\\t\\t'))}
+                \${row('ph ph-*', ['star', 'bell', 'check', 'gear'].map(phIcon).join('\\n\\t\\t\\t\\t'))}
+            </div>\`)
+}`,...(s=(n=t.parameters)==null?void 0:n.docs)==null?void 0:s.source}}};export{t as Default,u as __namedExportsOrder,p as default};

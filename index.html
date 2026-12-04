@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+
+    <title>storybook - Storybook</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    
+    <style>
+      @font-face {
+        font-family: 'Nunito Sans';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url('./sb-common-assets/nunito-sans-regular.woff2') format('woff2');
+      }
+
+      @font-face {
+        font-family: 'Nunito Sans';
+        font-style: italic;
+        font-weight: 400;
+        font-display: swap;
+        src: url('./sb-common-assets/nunito-sans-italic.woff2') format('woff2');
+      }
+
+      @font-face {
+        font-family: 'Nunito Sans';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url('./sb-common-assets/nunito-sans-bold.woff2') format('woff2');
+      }
+
+      @font-face {
+        font-family: 'Nunito Sans';
+        font-style: italic;
+        font-weight: 700;
+        font-display: swap;
+        src: url('./sb-common-assets/nunito-sans-bold-italic.woff2') format('woff2');
+      }
+    </style>
+
+    <link href="./sb-manager/runtime.js" rel="modulepreload" />
+
+    
+    <link href="./sb-addons/storybook-core-server-presets-0/common-manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/docs-1/manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/chromatic-com-storybook-2/manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/pseudo-states-3/manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/storybook-4/manager-bundle.js" rel="modulepreload" />
+      <title>OutSystems UI</title>
+<!-- Favicon set (files in .storybook/favicon, served at the site root by main.ts staticDirs).
+     Declaring an icon link here makes Storybook drop its default favicon, and with more than
+     one icon link its test-status favicon swap leaves these alone. Relative hrefs keep it
+     working when the static build is hosted under a sub-path. -->
+<link rel="icon" href="./favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" href="./favicon-32x32.png" sizes="32x32" />
+<link rel="icon" type="image/png" href="./favicon-16x16.png" sizes="16x16" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+  rel="stylesheet"
+/>
+<script>
+  (function () {
+    const baseTitle = "OutSystems UI";
+    const titleEl = document.querySelector("title");
+
+    Object.defineProperty(document, "title", {
+      get: function () {
+        return titleEl.textContent;
+      },
+      set: function (value) {
+        if (value.endsWith(" - " + baseTitle)) {
+          titleEl.textContent = value;
+          return;
+        }
+        if (value.includes(" - ") || value.includes(" — ")) {
+          const pageName = value.split(/\s[-—]\s/)[0];
+          titleEl.textContent = pageName + " • " + baseTitle;
+        } else if (value && value !== baseTitle) {
+          titleEl.textContent = value + " • " + baseTitle;
+        } else {
+          titleEl.textContent = baseTitle;
+        }
+      },
+    });
+  })();
+</script>
+<style>
+  /* Sidebar styling aligned with Mobile UI Storybook
+     (https://mobileui.outsystems.com)
+     Depth map (text start ≈):
+       root docs/stories ………… 12px   (Welcome-style, no icon)
+       root groups …………………  9px   (Patterns)
+       nested groups …………… 18px   (Content / Interaction / …)
+       components ……………… 28px   (Accordion under Content)
+       nested docs/stories …… 40px   (Docs / Default, with icon)
+  */
+
+  .css-wkfnut:hover a,
+  .css-wkfnut:focus a {
+    color: #00a2bb;
+  }
+
+  /* Sidebar column — Storybook default is 300px */
+  #root > div[style*="--nav-width"] {
+    --nav-width: 240px !important;
+  }
+
+  #storybook-explorer-searchfield {
+    font-size: 13px !important;
+  }
+
+  /* Brand header — logo + collapse button share one row (nav is 240px) */
+  .sidebar-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .sidebar-header > a,
+  .sidebar-header a:has(img) {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    margin-right: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .sidebar-header button {
+    flex: 0 0 auto !important;
+  }
+
+  /* Brand logos — SVG 1292×350 */
+  .sidebar-header img {
+    width: auto !important;
+    height: 47px !important;
+    max-width: 100% !important;
+    max-height: 47px !important;
+    margin-right: 0 !important;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  /* brandTitle is empty — hide any leftover text; keep only the latest brand image */
+  .sidebar-header a span,
+  .sidebar-header a div:not(:has(img)) {
+    display: none !important;
+  }
+
+  .sidebar-header a img:not(:last-of-type) {
+    display: none !important;
+  }
+
+  /* Storybook appearance switch (light / dark / system) — canvas toolbar, see manager.js.
+     The toolbar rules below force `color` on buttons and their svg with !important, so the
+     icons are coloured through `stroke` (they are stroked paths) via a custom property. */
+  .osui-appearance-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 28px;
+    padding: 2px;
+    margin: 0 4px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.06);
+  }
+
+  .osui-appearance-switch__option {
+    --osui-switch-ink: #6b6b6b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none !important;
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+
+  .osui-appearance-switch__option svg {
+    display: block;
+    stroke: var(--osui-switch-ink);
+  }
+
+  .osui-appearance-switch__option:hover {
+    --osui-switch-ink: #242424;
+    background: rgba(0, 0, 0, 0.06);
+  }
+
+  .osui-appearance-switch__option.is-active,
+  .osui-appearance-switch__option.is-active:hover {
+    --osui-switch-ink: #242424;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+  }
+
+  html.osui-sb-dark .osui-appearance-switch {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  html.osui-sb-dark .osui-appearance-switch__option {
+    --osui-switch-ink: #9a9a9a;
+  }
+
+  html.osui-sb-dark .osui-appearance-switch__option:hover {
+    --osui-switch-ink: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  html.osui-sb-dark .osui-appearance-switch__option.is-active,
+  html.osui-sb-dark .osui-appearance-switch__option.is-active:hover {
+    --osui-switch-ink: #ffffff;
+    background: rgba(255, 255, 255, 0.22);
+    box-shadow: none;
+  }
+
+  /* Canvas toolbar globals (Theme, Icons, A11y, Direction, Appearance) */
+  html:not(.osui-sb-dark) .sb-bar [role="toolbar"] button {
+    color: #242424 !important;
+    border-color: #e8e8e8 !important;
+  }
+
+  html:not(.osui-sb-dark) .sb-bar [role="toolbar"] button svg {
+    color: #242424 !important;
+  }
+
+  html.osui-sb-dark .sb-bar [role="toolbar"] button {
+    color: #c8c8c8 !important;
+    border-color: #333333 !important;
+  }
+
+  html.osui-sb-dark .sb-bar [role="toolbar"] button svg {
+    color: #c8c8c8 !important;
+  }
+
+  .sidebar-item {
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    overflow: hidden;
+    margin: 2px 8px !important;
+  }
+
+  /* Hide default Storybook type icons — keep expand chevrons on group buttons */
+  .sidebar-item a svg,
+  .sidebar-item button svg[type="component"],
+  .sidebar-item button svg[type="group"] {
+    display: none !important;
+  }
+
+  /* Skip-to-content link is rendered inside the selected leaf row — hide it in the sidebar */
+  #storybook-explorer-tree .sidebar-item > a[href="#storybook-preview-wrapper"] {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+  }
+
+  .sidebar-subheading {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    height: 32px;
+  }
+
+  .sidebar-subheading button {
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #242424;
+    text-transform: capitalize;
+    letter-spacing: normal;
+  }
+
+  /* Nav links + expand buttons only — exclude status/context chrome (display:flex !important
+     was beating [data-testid="tree-change-status-button"] { display:none !important }). */
+  .sidebar-item a,
+  .sidebar-item button:not([data-testid="tree-change-status-button"]):not([data-testid="tree-status-button"]):not([data-testid="context-menu"]):not([aria-label="Open context menu"]) {
+    font-family: "Inter", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    letter-spacing: normal;
+    box-sizing: border-box !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+  }
+
+  /* Root groups (Patterns) — flush like Mobile UI "Components" */
+  .sidebar-item[data-nodetype="group"]:not([data-parent-id]) button {
+    padding: 0 8px 0 9px !important;
+  }
+
+  /* Nested groups (Content, Interaction, … under Patterns) */
+  .sidebar-item[data-nodetype="group"][data-parent-id] button {
+    font-weight: 600;
+    padding: 0 8px 0 18px !important;
+  }
+
+  /* Default expandable button (components under a root group) */
+  .sidebar-item button {
+    font-weight: 600;
+    padding: 0 8px 0 18px;
+  }
+
+  /* Components under a nested category (Patterns/Content/Accordion) */
+  .sidebar-item[data-nodetype="component"][data-parent-id*="-"] button {
+    padding: 0 8px 0 28px !important;
+  }
+
+  .sidebar-item[data-parent-id] a {
+    font-size: 12px !important;
+    font-weight: 400 !important;
+  }
+
+  .sidebar-item button[aria-expanded="true"] {
+    background-color: #f5f5f5;
+  }
+
+  /* Top-level docs / stories — no icon, align with Mobile UI Welcome pages */
+  .sidebar-item[data-nodetype="document"]:not([data-parent-id]) a,
+  .sidebar-item[data-nodetype="story"]:not([data-parent-id]) a {
+    background-image: none !important;
+    padding: 0 12px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+  }
+
+  /* Nested docs/stories — icon on the row (::before), not the link. Storybook emotion
+     injects `background` on the selected <a> and wipes background-image.
+     Docs and stories sit at the same level under the component; the stories a Docs page
+     embeds (tag `docs-example`) are kept out of the sidebar by main.ts. */
+  .sidebar-item[data-nodetype="document"][data-parent-id],
+  .sidebar-item[data-nodetype="story"][data-parent-id] {
+    position: relative;
+  }
+
+  .sidebar-item[data-nodetype="document"][data-parent-id]::before {
+    content: "";
+    position: absolute;
+    left: 36px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    background-color: #242424;
+    -webkit-mask: url(/outsystems-ui/assets/document.svg) no-repeat center / contain;
+    mask: url(/outsystems-ui/assets/document.svg) no-repeat center / contain;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .sidebar-item[data-nodetype="story"][data-parent-id]::before {
+    content: "";
+    position: absolute;
+    left: 36px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    background-color: #242424;
+    -webkit-mask: url(/outsystems-ui/assets/sample.svg) no-repeat center / contain;
+    mask: url(/outsystems-ui/assets/sample.svg) no-repeat center / contain;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .sidebar-item[data-nodetype="document"][data-parent-id] a {
+    background-image: none !important;
+    padding: 0 8px 0 56px !important;
+  }
+
+  .sidebar-item[data-nodetype="story"][data-parent-id] a {
+    background-image: none !important;
+    padding: 0 8px 0 56px !important;
+  }
+
+  /* Selected row — beat Storybook LeafNodeStyleWrapper (emotion injects after manager-head) */
+  #storybook-explorer-tree .sidebar-item[data-selected="true"] {
+    background-color: #f3f3f3 !important;
+    color: #242424 !important;
+    border-radius: 8px;
+    font-weight: 500 !important;
+    box-shadow: none !important;
+  }
+
+  #storybook-explorer-tree .sidebar-item[data-selected="true"] a,
+  #storybook-explorer-tree .sidebar-item[data-selected="true"] > button:not([data-testid="tree-change-status-button"]):not([data-testid="tree-status-button"]):not([data-testid="context-menu"]) {
+    color: #242424 !important;
+    background-color: transparent !important;
+    font-weight: 500 !important;
+    box-shadow: none !important;
+  }
+
+  #storybook-explorer-tree .sidebar-item:hover,
+  #storybook-explorer-tree .sidebar-item:focus,
+  #storybook-explorer-tree .sidebar-item[data-parent-id][data-selected="true"] {
+    background-color: #f3f3f3 !important;
+    border-radius: 8px;
+  }
+
+  #storybook-explorer-tree .sidebar-item[data-parent-id][data-selected="true"] a {
+    color: #242424 !important;
+  }
+
+  /* Status chips (+), context menu, and their glow — hide completely */
+  #storybook-explorer-tree .sidebar-item button[data-testid="tree-change-status-button"],
+  #storybook-explorer-tree .sidebar-item button[data-testid="tree-status-button"],
+  #storybook-explorer-tree .sidebar-item button[data-testid="context-menu"],
+  #storybook-explorer-tree .sidebar-item button[aria-label="Open context menu"],
+  #storybook-explorer-tree .sidebar-item button[aria-label^="Change status"],
+  #storybook-explorer-tree .sidebar-item button[aria-label^="Test status"] {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+    height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    overflow: hidden !important;
+    box-shadow: none !important;
+    opacity: 0 !important;
+  }
+
+  span[title="Required"] {
+    display: none !important;
+  }
+
+  #storybook-checklist-widget {
+    display: none !important;
+  }
+
+  #storybook-testing-module {
+    display: none !important;
+  }
+
+  /* App appearance — sidebar overrides for Storybook light-theme hardcodes */
+  html.osui-sb-dark .sidebar-header a {
+    color: #ededed !important;
+  }
+
+  html.osui-sb-dark .sidebar-header a span,
+  html.osui-sb-dark .sidebar-header div {
+    color: #ededed !important;
+  }
+
+  html.osui-sb-dark .sidebar-subheading button {
+    color: #ededed !important;
+  }
+
+  html.osui-sb-dark .sidebar-item a,
+  html.osui-sb-dark .sidebar-item button {
+    color: #c8c8c8 !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  html.osui-sb-dark .sidebar-item button[aria-expanded="true"] {
+    background-color: #2a2a2a !important;
+  }
+
+  html.osui-sb-dark #storybook-explorer-tree .sidebar-item[data-selected="true"],
+  html.osui-sb-dark #storybook-explorer-tree .sidebar-item[data-selected="true"]:hover,
+  html.osui-sb-dark #storybook-explorer-tree .sidebar-item[data-selected="true"]:focus {
+    background-color: #2a2a2a !important;
+    color: #ededed !important;
+    box-shadow: none !important;
+  }
+
+  html.osui-sb-dark #storybook-explorer-tree .sidebar-item:hover,
+  html.osui-sb-dark #storybook-explorer-tree .sidebar-item:focus,
+  html.osui-sb-dark #storybook-explorer-tree .sidebar-item[data-parent-id][data-selected="true"] {
+    background-color: #2a2a2a !important;
+    border-radius: 8px;
+  }
+
+  html.osui-sb-dark #storybook-explorer-tree .sidebar-item[data-selected="true"] a,
+  html.osui-sb-dark #storybook-explorer-tree .sidebar-item[data-selected="true"] > button:not([data-testid="tree-change-status-button"]):not([data-testid="tree-status-button"]):not([data-testid="context-menu"]),
+  html.osui-sb-dark #storybook-explorer-tree .sidebar-item[data-parent-id][data-selected="true"] a {
+    color: #ededed !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  html.osui-sb-dark .sidebar-item[data-nodetype="document"][data-parent-id]::before,
+  html.osui-sb-dark .sidebar-item[data-nodetype="story"][data-parent-id]::before {
+    background-color: #c8c8c8;
+  }
+
+  html.osui-sb-dark #storybook-explorer-tree .sidebar-item[data-parent-id][data-selected="true"]::before {
+    background-color: #ededed;
+  }
+
+  html.osui-sb-dark .css-wkfnut:hover a,
+  html.osui-sb-dark .css-wkfnut:focus a {
+    color: #6ecfe0;
+  }
+</style>
+
+<script>window.__CHROMATIC_STORYBOOK_ID__ = "6edf92cef6b873d1131a1c5d8aaeee363e751e76df990a8d28fc786c1a8abff1";</script> 
+
+    <style>
+      #storybook-root[hidden] {
+        display: none !important;
+      }
+    </style>
+
+    
+  </head>
+  <body>
+    <div id="root"></div>
+
+    
+    <script>
+      
+        
+          window['FEATURES'] = {
+  "actions": true,
+  "argTypeTargetsV7": true,
+  "babelRemoveBugfixes": false,
+  "backgrounds": true,
+  "changeDetection": false,
+  "componentsManifest": false,
+  "controls": true,
+  "disallowImplicitActionsInRenderV8": true,
+  "highlight": true,
+  "interactions": true,
+  "legacyDecoratorFileOrder": false,
+  "measure": true,
+  "outline": true,
+  "menuOnboardingChecklist": true,
+  "sidebarOnboardingChecklist": true,
+  "viewport": true
+};
+        
+      
+        
+          window['REFS'] = {};
+        
+      
+        
+          window['LOGLEVEL'] = "info";
+        
+      
+        
+          window['DOCS_OPTIONS'] = {
+  "defaultName": "Docs"
+};
+        
+      
+        
+          window['CONFIG_TYPE'] = "PRODUCTION";
+        
+      
+        
+          window['DOCGEN_STORY_PREPARED'] = false;
+        
+      
+        
+      
+        
+      
+        
+          window['TAGS_OPTIONS'] = {
+  "docs-example": {
+    "excludeFromSidebar": true
+  }
+};
+        
+      
+        
+          window['STORYBOOK_BUILDER'] = "vite";
+        
+      
+        
+          window['STORYBOOK_FRAMEWORK'] = "html-vite";
+        
+      
+        
+          window['STORYBOOK_RENDERER'] = "html";
+        
+      
+        
+      
+    </script>
+    
+
+    <script type="module">
+      import './sb-manager/globals-runtime.js';
+
+      
+        import './sb-addons/storybook-core-server-presets-0/common-manager-bundle.js';
+      
+        import './sb-addons/docs-1/manager-bundle.js';
+      
+        import './sb-addons/chromatic-com-storybook-2/manager-bundle.js';
+      
+        import './sb-addons/pseudo-states-3/manager-bundle.js';
+      
+        import './sb-addons/storybook-4/manager-bundle.js';
+      
+
+      import './sb-manager/runtime.js';
+    </script>
+  </body>
+</html>
