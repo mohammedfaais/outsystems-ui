@@ -1,0 +1,1134 @@
+[
+  {
+    "channel": "chrome",
+    "mode": "before",
+    "passed": 1,
+    "total": 7,
+    "errors": [],
+    "overrides": [],
+    "hasCleanup": false,
+    "cases": [
+      {
+        "name": "initial",
+        "expected": 2,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "2"
+            ],
+            "ariaChecked": [
+              "2"
+            ],
+            "defaultTabIndex": [
+              "2"
+            ],
+            "pass": true
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "2"
+            ],
+            "ariaChecked": [
+              "2"
+            ],
+            "defaultTabIndex": [
+              "2"
+            ],
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      {
+        "name": "Set 4",
+        "expected": 4,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "4"
+            ],
+            "ariaChecked": [
+              "2",
+              "4"
+            ],
+            "defaultTabIndex": [
+              "2",
+              "4"
+            ],
+            "pass": false
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "4"
+            ],
+            "ariaChecked": [
+              "2",
+              "4"
+            ],
+            "defaultTabIndex": [
+              "2",
+              "4"
+            ],
+            "pass": false
+          }
+        ],
+        "pass": false
+      },
+      {
+        "name": "Set 2.5",
+        "expected": 3,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "3"
+            ],
+            "ariaChecked": [
+              "2",
+              "3",
+              "4"
+            ],
+            "defaultTabIndex": [
+              "2",
+              "3",
+              "4"
+            ],
+            "pass": false
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "3"
+            ],
+            "ariaChecked": [
+              "2",
+              "3",
+              "4"
+            ],
+            "defaultTabIndex": [
+              "2",
+              "3",
+              "4"
+            ],
+            "pass": false
+          }
+        ],
+        "pass": false
+      },
+      {
+        "name": "Set 0",
+        "expected": 0,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "0"
+            ],
+            "ariaChecked": [
+              "0",
+              "2",
+              "3",
+              "4"
+            ],
+            "defaultTabIndex": [
+              "0",
+              "2",
+              "3",
+              "4"
+            ],
+            "pass": false
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "0"
+            ],
+            "ariaChecked": [
+              "0",
+              "2",
+              "3",
+              "4"
+            ],
+            "defaultTabIndex": [
+              "0",
+              "2",
+              "3",
+              "4"
+            ],
+            "pass": false
+          }
+        ],
+        "pass": false
+      },
+      {
+        "name": "Set 5",
+        "expected": 5,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "5"
+            ],
+            "ariaChecked": [
+              "0",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "defaultTabIndex": [
+              "0",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "pass": false
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "5"
+            ],
+            "ariaChecked": [
+              "0",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "defaultTabIndex": [
+              "0",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "pass": false
+          }
+        ],
+        "pass": false
+      },
+      {
+        "name": "Set 1",
+        "expected": 1,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "1"
+            ],
+            "ariaChecked": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "defaultTabIndex": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "pass": false
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "1"
+            ],
+            "ariaChecked": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "defaultTabIndex": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "pass": false
+          }
+        ],
+        "pass": false
+      },
+      {
+        "name": "Set 2",
+        "expected": 2,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "2"
+            ],
+            "ariaChecked": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "defaultTabIndex": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "pass": false
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "2"
+            ],
+            "ariaChecked": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "defaultTabIndex": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "pass": false
+          }
+        ],
+        "pass": false
+      }
+    ]
+  },
+  {
+    "channel": "chrome",
+    "mode": "after",
+    "passed": 7,
+    "total": 7,
+    "errors": [],
+    "overrides": [
+      "https://personal-7tgejs7g.outsystemscloud.com/ForumSolutions/scripts/OutSystemsUI.OutSystemsUI.js?iiz5awA6TlLv6Gwc3CW4qw"
+    ],
+    "hasCleanup": true,
+    "cases": [
+      {
+        "name": "initial",
+        "expected": 2,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "2"
+            ],
+            "ariaChecked": [
+              "2"
+            ],
+            "defaultTabIndex": [
+              "2"
+            ],
+            "pass": true
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "2"
+            ],
+            "ariaChecked": [
+              "2"
+            ],
+            "defaultTabIndex": [
+              "2"
+            ],
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      {
+        "name": "Set 4",
+        "expected": 4,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "4"
+            ],
+            "ariaChecked": [
+              "4"
+            ],
+            "defaultTabIndex": [
+              "4"
+            ],
+            "pass": true
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "4"
+            ],
+            "ariaChecked": [
+              "4"
+            ],
+            "defaultTabIndex": [
+              "4"
+            ],
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      {
+        "name": "Set 2.5",
+        "expected": 3,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "3"
+            ],
+            "ariaChecked": [
+              "3"
+            ],
+            "defaultTabIndex": [
+              "3"
+            ],
+            "pass": true
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "3"
+            ],
+            "ariaChecked": [
+              "3"
+            ],
+            "defaultTabIndex": [
+              "3"
+            ],
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      {
+        "name": "Set 0",
+        "expected": 0,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "0"
+            ],
+            "ariaChecked": [
+              "0"
+            ],
+            "defaultTabIndex": [
+              "0"
+            ],
+            "pass": true
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "0"
+            ],
+            "ariaChecked": [
+              "0"
+            ],
+            "defaultTabIndex": [
+              "0"
+            ],
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      {
+        "name": "Set 5",
+        "expected": 5,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "5"
+            ],
+            "ariaChecked": [
+              "5"
+            ],
+            "defaultTabIndex": [
+              "5"
+            ],
+            "pass": true
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "5"
+            ],
+            "ariaChecked": [
+              "5"
+            ],
+            "defaultTabIndex": [
+              "5"
+            ],
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      {
+        "name": "Set 1",
+        "expected": 1,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "1"
+            ],
+            "ariaChecked": [
+              "1"
+            ],
+            "defaultTabIndex": [
+              "1"
+            ],
+            "pass": true
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "1"
+            ],
+            "ariaChecked": [
+              "1"
+            ],
+            "defaultTabIndex": [
+              "1"
+            ],
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      {
+        "name": "Set 2",
+        "expected": 2,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "2"
+            ],
+            "ariaChecked": [
+              "2"
+            ],
+            "defaultTabIndex": [
+              "2"
+            ],
+            "pass": true
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "2"
+            ],
+            "ariaChecked": [
+              "2"
+            ],
+            "defaultTabIndex": [
+              "2"
+            ],
+            "pass": true
+          }
+        ],
+        "pass": true
+      }
+    ]
+  },
+  {
+    "channel": "msedge",
+    "mode": "before",
+    "passed": 1,
+    "total": 7,
+    "errors": [],
+    "overrides": [],
+    "hasCleanup": false,
+    "cases": [
+      {
+        "name": "initial",
+        "expected": 2,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "2"
+            ],
+            "ariaChecked": [
+              "2"
+            ],
+            "defaultTabIndex": [
+              "2"
+            ],
+            "pass": true
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "2"
+            ],
+            "ariaChecked": [
+              "2"
+            ],
+            "defaultTabIndex": [
+              "2"
+            ],
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      {
+        "name": "Set 4",
+        "expected": 4,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "4"
+            ],
+            "ariaChecked": [
+              "2",
+              "4"
+            ],
+            "defaultTabIndex": [
+              "2",
+              "4"
+            ],
+            "pass": false
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "4"
+            ],
+            "ariaChecked": [
+              "2",
+              "4"
+            ],
+            "defaultTabIndex": [
+              "2",
+              "4"
+            ],
+            "pass": false
+          }
+        ],
+        "pass": false
+      },
+      {
+        "name": "Set 2.5",
+        "expected": 3,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "3"
+            ],
+            "ariaChecked": [
+              "2",
+              "3",
+              "4"
+            ],
+            "defaultTabIndex": [
+              "2",
+              "3",
+              "4"
+            ],
+            "pass": false
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "3"
+            ],
+            "ariaChecked": [
+              "2",
+              "3",
+              "4"
+            ],
+            "defaultTabIndex": [
+              "2",
+              "3",
+              "4"
+            ],
+            "pass": false
+          }
+        ],
+        "pass": false
+      },
+      {
+        "name": "Set 0",
+        "expected": 0,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "0"
+            ],
+            "ariaChecked": [
+              "0",
+              "2",
+              "3",
+              "4"
+            ],
+            "defaultTabIndex": [
+              "0",
+              "2",
+              "3",
+              "4"
+            ],
+            "pass": false
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "0"
+            ],
+            "ariaChecked": [
+              "0",
+              "2",
+              "3",
+              "4"
+            ],
+            "defaultTabIndex": [
+              "0",
+              "2",
+              "3",
+              "4"
+            ],
+            "pass": false
+          }
+        ],
+        "pass": false
+      },
+      {
+        "name": "Set 5",
+        "expected": 5,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "5"
+            ],
+            "ariaChecked": [
+              "0",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "defaultTabIndex": [
+              "0",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "pass": false
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "5"
+            ],
+            "ariaChecked": [
+              "0",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "defaultTabIndex": [
+              "0",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "pass": false
+          }
+        ],
+        "pass": false
+      },
+      {
+        "name": "Set 1",
+        "expected": 1,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "1"
+            ],
+            "ariaChecked": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "defaultTabIndex": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "pass": false
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "1"
+            ],
+            "ariaChecked": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "defaultTabIndex": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "pass": false
+          }
+        ],
+        "pass": false
+      },
+      {
+        "name": "Set 2",
+        "expected": 2,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "2"
+            ],
+            "ariaChecked": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "defaultTabIndex": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "pass": false
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "2"
+            ],
+            "ariaChecked": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "defaultTabIndex": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "pass": false
+          }
+        ],
+        "pass": false
+      }
+    ]
+  },
+  {
+    "channel": "msedge",
+    "mode": "after",
+    "passed": 7,
+    "total": 7,
+    "errors": [],
+    "overrides": [
+      "https://personal-7tgejs7g.outsystemscloud.com/ForumSolutions/scripts/OutSystemsUI.OutSystemsUI.js?iiz5awA6TlLv6Gwc3CW4qw"
+    ],
+    "hasCleanup": true,
+    "cases": [
+      {
+        "name": "initial",
+        "expected": 2,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "2"
+            ],
+            "ariaChecked": [
+              "2"
+            ],
+            "defaultTabIndex": [
+              "2"
+            ],
+            "pass": true
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "2"
+            ],
+            "ariaChecked": [
+              "2"
+            ],
+            "defaultTabIndex": [
+              "2"
+            ],
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      {
+        "name": "Set 4",
+        "expected": 4,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "4"
+            ],
+            "ariaChecked": [
+              "4"
+            ],
+            "defaultTabIndex": [
+              "4"
+            ],
+            "pass": true
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "4"
+            ],
+            "ariaChecked": [
+              "4"
+            ],
+            "defaultTabIndex": [
+              "4"
+            ],
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      {
+        "name": "Set 2.5",
+        "expected": 3,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "3"
+            ],
+            "ariaChecked": [
+              "3"
+            ],
+            "defaultTabIndex": [
+              "3"
+            ],
+            "pass": true
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "3"
+            ],
+            "ariaChecked": [
+              "3"
+            ],
+            "defaultTabIndex": [
+              "3"
+            ],
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      {
+        "name": "Set 0",
+        "expected": 0,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "0"
+            ],
+            "ariaChecked": [
+              "0"
+            ],
+            "defaultTabIndex": [
+              "0"
+            ],
+            "pass": true
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "0"
+            ],
+            "ariaChecked": [
+              "0"
+            ],
+            "defaultTabIndex": [
+              "0"
+            ],
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      {
+        "name": "Set 5",
+        "expected": 5,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "5"
+            ],
+            "ariaChecked": [
+              "5"
+            ],
+            "defaultTabIndex": [
+              "5"
+            ],
+            "pass": true
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "5"
+            ],
+            "ariaChecked": [
+              "5"
+            ],
+            "defaultTabIndex": [
+              "5"
+            ],
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      {
+        "name": "Set 1",
+        "expected": 1,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "1"
+            ],
+            "ariaChecked": [
+              "1"
+            ],
+            "defaultTabIndex": [
+              "1"
+            ],
+            "pass": true
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "1"
+            ],
+            "ariaChecked": [
+              "1"
+            ],
+            "defaultTabIndex": [
+              "1"
+            ],
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      {
+        "name": "Set 2",
+        "expected": 2,
+        "state": [
+          {
+            "mode": "editable",
+            "checked": [
+              "2"
+            ],
+            "ariaChecked": [
+              "2"
+            ],
+            "defaultTabIndex": [
+              "2"
+            ],
+            "pass": true
+          },
+          {
+            "mode": "readonly",
+            "checked": [
+              "2"
+            ],
+            "ariaChecked": [
+              "2"
+            ],
+            "defaultTabIndex": [
+              "2"
+            ],
+            "pass": true
+          }
+        ],
+        "pass": true
+      }
+    ]
+  }
+]
